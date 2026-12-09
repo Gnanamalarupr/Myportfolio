@@ -14,6 +14,7 @@
     --text-color:#fff;
     --second-color:#fff;
     --main-color:#ff4d05;
+    --border-color:#ffffff1a;
     --big-font:5rem;
     --h2-font:3rem;
     --p-font:1.1rem;
@@ -35,10 +36,9 @@ header{
     align-items: center;
     justify-content: space-between;
     background:transparent;
-    padding:22px 15%;
+    padding:22px 8%;
     border-bottom: 1px solid transparent;
     transition: all .45s ease;
-    margin-left: 1000px;
 }
 
 .logo{
@@ -130,6 +130,62 @@ section{
     margin-bottom:40px;
     font-size: 20px;
 }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.3rem;
+  border: 2px solid var(--main-color);
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--main-color);
+}
+
+ .resume-btn {
+  background: transparent;
+  color: var(--main-color);
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-3px);
+  background:#ff4d05;
+  border-color:#ff4d05;
+}
+
+.project-status {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--main-color);
+  border-radius: 6px;
+  color: var(--main-color);
+  font-weight: 600;
+}
+
+.contact-details {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  color: var(--text-color);
+}
+
+.contact-details a {
+  color: var(--text-color);
+}
+
 .home-content {
     display: flex;
     align-items: center;
@@ -149,23 +205,23 @@ section{
   }
   
   .home-image img {
-    width: 500%;
+    width: 100%;
     max-width: 400px;
     border-radius: 20px;
     object-fit: cover;
   }
 
-  header.sticky{
+    header.sticky{
  background:var(--bg-color);
- border-bottom: 1pxsolid #ffffff1a;
- padding: 12px 15%;
+ border-bottom: 1px solid var(--border-color);
+ padding: 12px 8%;
   }
 
   .about{
     display:grid;
-    grid-template-columns:repeat(2,1fr);
-    align-items: center;
-    gap:1.5rem;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap:3rem;
   }
   .about-img img{
     max-width: 530px;
@@ -187,18 +243,17 @@ section{
   }
   .about-text p{
     color: var(--second-color);
-    font-size: var(--p-font);
+    font-size: 18px;
     line-height: 1.8;
-    margin-bottom: 4rem;
-    margin-top: 30px;
-    font-size: 20px;
+    margin-bottom: 1.25rem;
+    margin-top: 16px;
   }
   .services{
     background: var(--second-bg-color);
   }
   .main-text{
     text-align: center;
-
+    margin-bottom: 3rem;
   }
   .main-text p{
     color: var(--second-color);
@@ -211,13 +266,14 @@ section{
 }
 .services-content{
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(250px,auto));
-    align-items: center;
-    gap: 2.5rem;
-    margin-top: 5rem;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch;
+    gap: 2rem;
+    margin-top: 3rem;
 }
-.box{
+ .box{
     background: var(--bg-color);
+    height: 100%;
     padding: 35px 45px;
     border-radius: 8px;
     transition: all .45s ease;
@@ -346,7 +402,7 @@ section{
     font-size: 0.9rem;
     font-weight: 600;
     color: #fff;
-    background:#ff4d05;
+    background:var(--main-color);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -356,7 +412,7 @@ section{
 
 
 .portfolio-content .box .btn:hover {
-    background:#ff4d05; 
+    background:var(--main-color); 
     transform: scale(1.05);
 }
 
@@ -406,7 +462,7 @@ section{
 
 .social-btn:hover {
     background:#ff4d05;
-    
+    border-color:#ff4d05;
 }
 
 
@@ -457,7 +513,7 @@ section{
     font-size: 1rem;
     font-weight: 600;
     color: #fff;
-    background:#ff4d05;
+    background:var(--main-color);
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -518,6 +574,14 @@ section{
     flex-direction: column;
     text-align: center;
     display: none;
+  }
+
+  .navlist {
+    display: none;
+  }
+
+  .navlist.open {
+    display: flex;
   }
 
   .navlist a {
